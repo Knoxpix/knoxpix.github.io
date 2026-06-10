@@ -2,288 +2,513 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Portfolio of Pituphong Yavirach, Information Security Consultant base in Thailand">
-    <meta name="keywords" content="HTML5, CSS3, JavaScript, web, design, development, websites, sites, portfolio, responsive, Yiotis Kaltsikis, front end, Giotis">
-    <meta name="author" content="Yiotis Kaltsikis">
-    <meta name="Licensed" content="MIT">
-
-    <title>Pituphong Yavirach | Information Security Consultant</title>
-
+    <meta name="description" content="Pituphong Yavirach — AI-Driven Cybersecurity Leader | Head of R&D at SIAM AI | 20+ Years Securing the Digital World">
+    <meta name="keywords" content="Pituphong Yavirach, Cybersecurity, AI, NVIDIA Cloud, SIAM AI, PenguinArmy, Information Security, Digital Forensics">
+    <meta name="author" content="Pituphong Yavirach">
+    <meta property="og:title" content="Pituphong Yavirach — AI-Driven Cybersecurity Leader">
+    <meta property="og:description" content="Head of R&D at SIAM AI. 20+ years in cybersecurity, penetration testing, AI security, and digital forensics.">
+    <meta property="og:image" content="penguinarmy-mascot-transparent.png">
+    <meta property="og:type" content="website">
+    <title>Pituphong Yavirach | AI-Driven Cybersecurity Leader</title>
     <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <link href='https://fonts.googleapis.com/css?family=Lato:400,300,300italic' rel='stylesheet' type='text/css'>
-    <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" integrity="sha384-1q8mTJOASx8j1Au+a5WDVnPi2lkFfwwEAa8hDDdjZlpLegxhjVME1fgjWPGmkzs7" crossorigin="anonymous">
-    <link href="ext/css/ionicons.min.css" rel="stylesheet">
-    <link href="res/css/styles.css" rel="stylesheet">
-
-    <!--[if lt IE 9]>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.js"></script>
-    <![endif]-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="res/css/main.css">
 </head>
+<body>
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix-rain"></canvas>
 
-<body data-spy="scroll" data-target="#main-nav">
+    <!-- Scanline Overlay -->
+    <div class="scanlines"></div>
 
-    <div class="loader-screen">
-        <ul class="loading-bar">
-            <li class="loading-line"></li>
-            <li class="loading-line"></li>
-            <li class="loading-line"></li>
-            <li class="loading-line"></li>
-            <li class="loading-line"></li>
-        </ul>
-    </div>
-
-    <div class="container-fluid">
-
-        <div class="row">
-            <header class="main-header" id="main-header">
-                <nav class="navbar">
-                    <h6><span class="sr-only">Main navigation</span></h6>
-                    <div class="container">
-                        <div class="navbar-header">
-                            <button type="button" class="nav-toggle-btn collapsed" data-toggle="collapse" data-target="#main-nav" aria-expanded="false">
-                                <span class="sr-only">Toggle navigation</span>
-                                <span class="ion-navicon nav-open"></span>
-                                <span class="ion-android-close nav-close"></span>
-                            </button>
-                            <a class="navbar-brand nav-link logo" href="#main-header">
-                                <img class="logo-img logo-white" src="res/img/logo_white.png" alt="Yiotis logo white" />
-                                <img class="logo-img logo-dark" src="res/img/logo_dark.png" alt="Yiotis logo black" />
-                                PenguinArmy
-                            </a>
-                        </div>
-
-                        <div class="collapse navbar-collapse" id="main-nav">
-                            <ul class="nav navbar-nav navbar-right">
-                                <li><a href="#about-me" class="nav-link">About me</a></li>
-                                <li><a href="#tools" class="nav-link">Tools</a></li>
-                                <!--<li><a href="#portfolio" class="nav-link">Portfolio</a></li>-->
-                                <li><a href="#contact" class="nav-link">Contact</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </nav>
-                <div class="overlay"></div>
-                <div class="welcome-box">
-                    <p>Welcome to my port, I'm Pituphong.</p>
-                    <h1>Information Security Consultant</h1>
-                </div>
-                <nav class="social-nav">
-                    <h6><span class="sr-only">Social navigation</span></h6>
-                    <ul class="nav invisible">
-                        <li><a class="social-btn social-fb" href="https://www.facebook.com/penguinarmy" target="_blank"><span class="ion-social-facebook"></span></a></li>
-                        <li><a class="social-btn social-linkedin" href="https://www.linkedin.com/in/penguinarmy" target="_blank"><span class="ion-social-linkedin"></span></a></li>
-                        <li><a class="social-btn social-github" href="https://github.com/Knoxpix" target="_blank"><span class="ion-social-github"></span></a></li>
-                        <li><a class="social-btn social-email" href="mailto:penguinarmy@gmail.com"><span class="ion-ios-email"></span></a></li>
-                    </ul>
-                </nav>
-            </header>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">
+                <span class="nav-logo-bracket">&lt;</span>
+                <span class="nav-logo-text">PenguinArmy</span>
+                <span class="nav-logo-bracket">/&gt;</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" class="nav-link active" data-section="hero">root</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">about</a></li>
+                <li><a href="#career" class="nav-link" data-section="career">career</a></li>
+                <li><a href="#skills" class="nav-link" data-section="skills">skills</a></li>
+                <li><a href="#certs" class="nav-link" data-section="certs">certs</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">contact</a></li>
+            </ul>
         </div>
+    </nav>
 
-        <!-- About me -->
-        <div class="row">
-            <section class="container about-me" id="about-me">
-
-                <div class="row">
-                    <h2>About me</h2>
-                </div>
-
-                <div class="row visible-xs visible-sm">
-                    <div class="col-sm-12 bg-me">
+    <!-- ====== HERO ====== -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-avatar">
+                <img src="penguinarmy-mascot-transparent.png" alt="PenguinArmy Mascot" class="hero-avatar-img">
+                <div class="hero-avatar-ring"></div>
+                <div class="hero-avatar-ring hero-avatar-ring-2"></div>
+            </div>
+            <div class="hero-text">
+                <div class="hero-terminal">
+                    <div class="terminal-bar">
+                        <span class="terminal-dot terminal-dot-red"></span>
+                        <span class="terminal-dot terminal-dot-yellow"></span>
+                        <span class="terminal-dot terminal-dot-green"></span>
+                        <span class="terminal-title">penguinarmy@knoxpix:~</span>
+                    </div>
+                    <div class="terminal-body">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-cmd" id="typewriter"></span>
+                        <span class="terminal-cursor">█</span>
                     </div>
                 </div>
-
-                <div class="row feats-row">
-                    <div class="col-md-6 feats-container">
-                        <section>
-                            <h3><span class="ion-ios-glasses-outline icon-header"></span>Who I am</h3>
-                            <p>Hello, my name is Pituphong Yavirach. 
-
-                                I am a Information Security Consultant working for <a href="https://mfec.co.th" target="_blank" rel="noopener noreferrer">MFEC</a>, in Bangkok, Thailand. Since the age of 13, I have delved into numerous skill. My interest in information security such as Defensive, Offensive and SecOps is what drove me to specialise in Information Security Consultant.</p>
-                        </section>
-                    </div>
-                    <div class="col-md-6 feat-bg bg-me hidden-xs hidden-sm invisible"></div>
+                <h1 class="hero-name">PITUPHONG<br>YAVIRACH</h1>
+                <p class="hero-title">AI-Driven Cybersecurity Leader</p>
+                <p class="hero-subtitle">Head of R&D @ SIAM AI &bull; NVIDIA Cloud Partner &bull; 20+ Years Securing the Digital World</p>
+                <div class="hero-cta">
+                    <a href="#career" class="btn btn-primary"><span class="btn-icon">▸</span> Explore My Journey</a>
+                    <a href="#contact" class="btn btn-outline"><span class="btn-icon">✉</span> Get in Touch</a>
                 </div>
-
-                <div class="row feats-row">
-                    <div class="col-md-6 feat-bg bg-whatido hidden-xs hidden-sm invisible">
-                    </div>
-                    <div class="col-md-6 feats-container">
-                        <section>
-                            <h3><span class="ion-ios-color-wand-outline icon-header"></span>What I do</h3>
-                            <p>I offer frontend solutions, making using of cutting edge technologies. I like mobile-first responsive design, progressive enhancement and single page applications. I find the process of shaping an online identity through engaging user interaction fascinating. Since an image is worth a thousand words, scroll down to my portfolio for a few thousands words worth of images.</p>
-                        </section>
-                    </div>
-                </div>
-
-                <div class="row feats-row">
-                    <div class="col-md-6 feats-container">
-                        <section>
-                            <h3><span class="ion-ios-list-outline icon-header"></span>Neat facts</h3>
-                            <ul class="list-unstyled">
-                                <li><span class="color-main">Coding:</span> Apart from HTML, CSS and JS at times I've worked with Node.JS, C/C++, C#, Java (samples on GitHub) and native Android.</li>
-                                <li><span class="color-main">Education:</span> My Bachelors grade is 8.46/10. My final paper was on <em>The Dying Animal</em> by Philip Roth.</li>
-                                <li><span class="color-main">Hobbies:</span> I play the guitar, love the blues. I'm a casual gamer, huge RPG fan. I also love literature and philosophy, my favourite author is Philip Roth.</li>
-                                <li><span class="color-main">Languages:</span> I speak and write Greek, English and German!</li>
-                            </ul>
-                        </section>
-                    </div>
-                    <div class="col-md-6 feat-bg bg-facts hidden-xs hidden-sm invisible"></div>
-                </div>
-
-            </section>
-        </div>
-
-        <!-- Tools -->
-        <section class="row dark-container tools-row">
-            <div class="container tools" id="tools">
-                <div class="row">
-                    <h2>My skill</h2>
-                </div>
-                <div class="row">
-                    <section class="col-sm-4 skill-box">
-                        <div class="row">
-                            <h3><span class="ion-social-html5-outline icon-header"></span>HTML5</h3>
-                            <p>HTML is the foundation of a good website. I make use of HTML semantics to improve screen-reader accessibility and SEO. I always make sure my markup is W3C validated.</p>
-                        </div>
-                    </section>
-                    <section class="col-sm-4 skill-box">
-                        <div class="row">
-                            <h3><span class="ion-social-css3-outline icon-header"></span>CSS3</h3>
-                            <p>I use SASS for my CSS. I aim for well-organized non-repetitive stylesheets. I use Bootstrap, as the starting point for my designs and take it from there with custom modifications.</p>
-                        </div>
-                    </section>
-                    <section class="col-sm-4 skill-box">
-                        <div class="row">
-                            <h3><span class="ion-social-javascript-outline icon-header"></span>JavaScript</h3>
-                            <p>JS is a language of many quirks, my knowledge in lower-level languages has helped me comprehend its mechanics. I employ ReactJS and Redux, with a functional approach, to deliver demanding frontend solutions.</p>
-                        </div>
-                    </section>
-                </div>
-
-                <div class="row">
-                    <ul class="libs-showcase clearfix">
-                        <li><img class="js-tool-logo invisible" id="angular-logo" src="res/img/angular-logo.png" alt="AngularJS logo"></li>
-                        <li><img class="js-tool-logo invisible" id="sass-logo" src="res/img/sass-logo.png" alt="Sass logo"></li>
-                        <li><img class="js-tool-logo invisible" id="jquery-logo" src="res/img/jquery-logo.svg" alt="jQuery logo"></li>
-                        <li><img class="js-tool-logo invisible" id="bootstrap-logo" src="res/img/bootstrap-logo.svg" alt="Bootstrap logo"></li>
-                        <li><img class="js-tool-logo invisible" id="gimp-logo" src="res/img/gimp-logo.png" alt="Gimp logo"></li>
-                    </ul>
+                <div class="hero-social">
+                    <a href="https://www.linkedin.com/in/penguinarmy/" target="_blank" rel="noopener" class="social-icon" title="LinkedIn">in</a>
+                    <a href="https://github.com/Knoxpix" target="_blank" rel="noopener" class="social-icon" title="GitHub">gh</a>
+                    <a href="https://medium.com/@y.pituphong" target="_blank" rel="noopener" class="social-icon" title="Medium">md</a>
+                    <a href="https://huggingface.co/penguinarmy" target="_blank" rel="noopener" class="social-icon" title="Hugging Face">🤗</a>
+                    <a href="https://www.youtube.com/@darkpenguin" target="_blank" rel="noopener" class="social-icon" title="YouTube">▶</a>
+                    <a href="https://linktr.ee/penguinarmy" target="_blank" rel="noopener" class="social-icon" title="Linktree">🔗</a>
                 </div>
             </div>
-        </section>
+        </div>
+        <div class="hero-scroll">
+            <span>scroll down</span>
+            <div class="hero-scroll-arrow">▼</div>
+        </div>
+    </section>
 
-        <!-- Portfolio
-        <div class="portfolio-row row">
-            <section class="container portfolio" id="portfolio">
-                <div class="row">
-                    <h2>Portfolio</h2>
+    <!-- ====== ABOUT ====== -->
+    <section class="section about" id="about">
+        <div class="container">
+            <h2 class="section-title"><span class="section-num">01.</span> About</h2>
+            <div class="about-grid">
+                <div class="about-photo">
+                    <img src="penguinarmy-profile-01.png" alt="Pituphong Yavirach" class="about-photo-img">
+                    <div class="about-photo-border"></div>
                 </div>
+                <div class="about-content">
+                    <p class="about-lead">Pituphong Yavirach is an AI-driven cybersecurity leader with a mission to develop secure, high-performance AI infrastructure for critical applications.</p>
+                    <p>As <strong>Head of Research and Development</strong> at <strong>SIAM AI Corporation</strong>, he leads the design of Thailand's first <strong>NVIDIA Cloud Partner (NCP)</strong> platform, providing GPU Cloud services for LLMs, AI model training, and real-time inference.</p>
+                    <p>His work focuses on building resilient AI ecosystems — from secure LLM pipelines and AI factory services to <strong>Emergency Response AI</strong> that integrates speech, vision, and decision-making technologies for life-saving scenarios.</p>
+                    <p>With over <strong>20 years of experience</strong> in cybersecurity, penetration testing, AI security, and digital forensics, Pituphong brings deep expertise in making AI systems trustworthy, scalable, and compliant with global security standards.</p>
+                    <p>Throughout his career, he has contributed to <strong>national security initiatives</strong>, advised <strong>law enforcement</strong> in cybercrime investigations, and educated organizations on AI risk management, security governance, and responsible AI adoption.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-num" data-count="20">0</span><span class="stat-plus">+</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num" data-count="30">0</span><span class="stat-plus">+</span>
+                            <span class="stat-label">Certifications</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num" data-count="3">0</span>
+                            <span class="stat-label">Publications</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num" data-count="821">0</span><span class="stat-plus">+</span>
+                            <span class="stat-label">LinkedIn Followers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                <div class="row">
-                    <nav>
-                        <h6><span class="sr-only">Portfolio navigation</span></h6>
-                        <ul class="nav nav-pills portfolio-nav filter-options">
-                            <li class="active-tab" data-filter="all">All</li>
-                            <li data-filter="1">Sites</li>
-                            <li data-filter="2">Code</li>
-                            <li data-filter="3">Graphics</li>
+    <!-- ====== CAREER TIMELINE ====== -->
+    <section class="section career" id="career">
+        <div class="container">
+            <h2 class="section-title"><span class="section-num">02.</span> Career Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item timeline-item-left" data-year="2000">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-date">2000 – 2002</span>
+                        <h3>The Beginning</h3>
+                        <ul>
+                            <li><strong>Web Editor / Broadcasting</strong> — IE Intertainment (2000)</li>
+                            <li><strong>Network Admin / Web Editor</strong> — P Square Network (2002)</li>
+                            <li><strong>Member</strong> — Thai Webmaster (1999)</li>
                         </ul>
-                    </nav>
-                </div>
-
-                <div class="row">
-                    <div class="showcase-container clearfix" id="showcase-container">
-
-                        <section class="col-sm-6 filtr-item showcase-item" data-category="1, 2">
-                            <img class="img-responsive showcase-img" src="res/img/showcase_filterizr.jpg" alt="Filterizr plugin">
-                            <div class="item-desc">
-                                <h4>Filterizr</h4>
-                                <p>A jQuery plugin for filtering, sorting,shuffling and searching responsive galleries with custom CSS effects.</p>
-                                <a class="button preview-btn" href="filterizr/index.html" target="_blank">Visit</a>
-                                <a class="button github-btn" href="https://github.com/giotiskl/Filterizr" target="_blank">GitHub</a>
-                            </div>
-                        </section>
-
-                        <section class="col-sm-6 filtr-item showcase-item" data-category="1">
-                            <img class="img-responsive showcase-img" src="res/img/showcase_photocraft.jpg" alt="Photocraft theme">
-                            <div class="item-desc">
-                                <h4>Photocraft</h4>
-                                <p>Photocraft is an elegant, free Bootstrap photography-portfolio theme. Licensed under MIT.</p>
-                                <a class="button preview-btn" href="showcase/photocraft/index.html" target="_blank">Visit</a>
-                                <a class="button github-btn" href="https://github.com/giotiskl/Photocraft" target="_blank">GitHub</a>
-                            </div>
-                        </section>
-
-                        <section class="col-sm-6 filtr-item showcase-item" data-category="1">
-                            <img class="img-responsive showcase-img" src="res/img/showcase_xtremetravels.jpg" alt="XtremeTravels website">
-                            <div class="item-desc">
-                                <h4>Xtreme Travels</h4>
-                                <p>A single-pager developed for a fictitious travel agency specializing in organizing trips to wild destinations.</p>
-                                <a class="button" href="showcase/xtremetravels/index.html" target="_blank">Visit</a>
-                            </div>
-                        </section>
-
-                        <section class="col-sm-6 filtr-item showcase-item" data-category="1">
-                            <img class="img-responsive showcase-img" src="res/img/showcase_akustix.jpg" alt="Akustix website">
-                            <div class="item-desc">
-                                <h4>Akustix</h4>
-                                <p>A free Bootstrap theme for guitar manufacturers and retailers. Licensed under MIT.</p>
-                                <a class="button preview-btn" href="showcase/akustix/index.html" target="_blank">Visit</a>
-                                <a class="button github-btn" href="https://github.com/giotiskl/Akustix" target="_blank">GitHub</a>
-                            </div>
-                        </section>
+                        <span class="timeline-tag">Web • Flash • Networking</span>
                     </div>
                 </div>
 
-            </section>
-        </div>
--->
-
-        <!-- Contact -->
-        <div class="row contact-row dark-container">
-            <section class="container contact" id="contact">
-                <div class="row">
-                    <h2>Get in touch</h2>
+                <div class="timeline-item timeline-item-right" data-year="2003">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card timeline-card-highlight">
+                        <span class="timeline-date">2003 – 2014 · 11 yrs 7 mos</span>
+                        <h3>Senior IT Security Consultant, Digital Forensics &amp; Investigator</h3>
+                        <p class="timeline-company">Global Technology Integrated Co., Ltd.</p>
+                        <ul>
+                            <li>Reduced security breaches by <strong>30%</strong></li>
+                            <li>Increased overall security posture by <strong>20%</strong></li>
+                            <li>Digital forensics &amp; incident response</li>
+                        </ul>
+                        <span class="timeline-tag">Digital Forensics • Incident Response • Vulnerability Assessment</span>
+                    </div>
                 </div>
-                <div class="row">
-                    <form id="contact-form" method="post" action="http://formspree.io/penguinarmy@gmail.com">
-                        <div class="row">
-                            <input name="form-name" id="form-name" type="text" placeholder="your name" required>
-                        </div>
-                        <div class="row">
-                            <input name="form-email" id="form-email" type="email" placeholder="your email" required>
-                        </div>
-                        <div class="row">
-                            <textarea name="form-msg" id="form-msg" placeholder="your message" required></textarea>
-                        </div>
-                        <div class="row">
-                            <button type="submit" class="button">Submit</button>
-                        </div>
-                    </form>
+
+                <div class="timeline-item timeline-item-left" data-year="2007">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-date">2007 · 5 mos</span>
+                        <h3>ICT Researcher (UTM R&amp;D)</h3>
+                        <p class="timeline-company">CAT Telecom</p>
+                        <p>Unified Threat Management Research &amp; Development. NRCT Researcher ID: 00013711</p>
+                        <span class="timeline-tag">UTM • Research • Telecom</span>
+                    </div>
                 </div>
-            </section>
+
+                <div class="timeline-item timeline-item-right" data-year="2010">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-date">2010 – 2014 · 3 yrs 11 mos</span>
+                        <h3>Digital Forensics Specialist Consultant</h3>
+                        <p class="timeline-company">Technology Crime Suppression Division, Royal Thai Police</p>
+                        <p>Consultant for special cases, network forensics. Advised law enforcement in cybercrime investigations.</p>
+                        <span class="timeline-tag">Network Forensics • Cybercrime • Law Enforcement</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item timeline-item-left" data-year="2011">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-date">2011 – 2013</span>
+                        <h3>Instructor of Cyber Scout</h3>
+                        <p class="timeline-company">Thammasat University · Ministry of ICT</p>
+                        <p>Training the Trainer to be Cyber Scout Master. Empowering youth with online safety knowledge.</p>
+                        <span class="timeline-tag">Training • Cyber Safety • Youth</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item timeline-item-right" data-year="2012">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-date">2012 – 2014</span>
+                        <h3>National Security Researcher</h3>
+                        <p class="timeline-company">TU-RAC · KMITL</p>
+                        <ul>
+                            <li><strong>Cyber Warfare &amp; Telecom Research</strong> — Impact on national information security</li>
+                            <li><strong>Disaster &amp; Telecom Research</strong> — Management systems for disaster relief</li>
+                            <li><strong>Independent Researcher</strong> — KMITL (2012–2014)</li>
+                        </ul>
+                        <span class="timeline-tag">National Security • Cyber Warfare • Disaster Response</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item timeline-item-left" data-year="2014">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card timeline-card-highlight">
+                        <span class="timeline-date">2014 – 2023 · 8 yrs 6 mos</span>
+                        <h3>Information Security Consultant</h3>
+                        <p class="timeline-company">MFEC Public Company Limited</p>
+                        <ul>
+                            <li>Led a team of InfoSec professionals to create a secure environment</li>
+                            <li>Cultivated a culture of security awareness &amp; risk management</li>
+                            <li>Detected, monitored, analyzed, and resolved security incidents</li>
+                        </ul>
+                        <span class="timeline-tag">InfoSec • Risk Management • Security Culture</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item timeline-item-right" data-year="2014b">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-date">2014 – 2023 · 8 yrs 10 mos</span>
+                        <h3>OWASP Thailand Chapter</h3>
+                        <p class="timeline-company">Consultant &amp; Chapter Leader</p>
+                        <ul>
+                            <li>Led monthly chapter meetings &amp; seminars</li>
+                            <li>Chapter Leader (Oct 2017 – Jul 2018)</li>
+                            <li>Web Application Security training for Thai community</li>
+                        </ul>
+                        <p class="timeline-company" style="margin-top:0.5rem">Also: Committee — The Association of Thailand Internet Industry (2013–2015)</p>
+                        <span class="timeline-tag">OWASP • Community • Web Security</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item timeline-item-left" data-year="2023">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-date">2023 · 10 mos</span>
+                        <h3>Technology Director</h3>
+                        <p class="timeline-company">E-COP (Thailand) Co., Ltd.</p>
+                        <p>Research and Development corporate PI. Leading technology strategy for SOC services.</p>
+                        <span class="timeline-tag">Technology Strategy • R&amp;D • SOC</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item timeline-item-right" data-year="2024">
+                    <div class="timeline-dot timeline-dot-current"></div>
+                    <div class="timeline-card timeline-card-current">
+                        <span class="timeline-date">2024 – Present</span>
+                        <div class="timeline-current-badge">CURRENT</div>
+                        <h3>Head of Research &amp; Development</h3>
+                        <p class="timeline-company">SIAM AI Corporation</p>
+                        <ul>
+                            <li>Leads Thailand's first <strong>NVIDIA Cloud Partner (NCP)</strong> platform</li>
+                            <li>GPU Cloud for LLMs, AI training &amp; real-time inference</li>
+                            <li>Building <strong>Emergency Response AI</strong> — speech, vision, decision-making</li>
+                            <li>Secure LLM pipelines &amp; AI Factory services</li>
+                        </ul>
+                        <span class="timeline-tag">AI Infrastructure • NVIDIA • GPU Cloud • LLM Security</span>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <!-- Footer -->
-        <div class="row dark-container">
-            <footer class="footer-main">
-                <p>Designed by Yiotis Kaltsikis &mdash; 2016 &copy;</p>
-            </footer>
+    <!-- ====== SKILLS ====== -->
+    <section class="section skills" id="skills">
+        <div class="container">
+            <h2 class="section-title"><span class="section-num">03.</span> Skills &amp; Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-category-header">
+                        <span class="skill-category-icon">🛡️</span>
+                        <h3>Cybersecurity</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-name">Defensive Security<span class="skill-detail">Nessus, Wazuh, FireEye, Imperva, Sysmon</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Offensive Security<span class="skill-detail">Pen Testing (CPTE), CTF, White Hat, Mobile Pentest</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">SecOps &amp; Digital Forensics<span class="skill-detail">Incident Response, SOC, Network Forensics</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Threat Intelligence<span class="skill-detail">MISP, Maltego, Loki, CTI Dashboard</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">API &amp; Web Security<span class="skill-detail">OWASP Top 10, API Security, Web App Pentest</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-header">
+                        <span class="skill-category-icon">🤖</span>
+                        <h3>AI &amp; Cloud Infrastructure</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-name">NVIDIA GPU Cloud<span class="skill-detail">NCP Platform, LLM Training, OpenUSD, AI Infra</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">AI Security<span class="skill-detail">LLM Security, AI Red Teaming, Prompt Injection Defense</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Google Cloud<span class="skill-detail">Kubernetes, Terraform, Cloud Armor, Gemini, ML APIs</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Emergency Response AI<span class="skill-detail">Speech, Vision, Decision-Making Integration</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-header">
+                        <span class="skill-category-icon">💻</span>
+                        <h3>Programming &amp; Tools</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Go</span>
+                        <span class="skill-tag">Kotlin</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">Shell</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">ReactJS</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">IntelliJ</span>
+                        <span class="skill-tag">Elasticsearch</span>
+                        <span class="skill-tag">Cassandra</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">macOS Kernel</span>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-    </div>
+    <!-- ====== CERTIFICATIONS ====== -->
+    <section class="section certs" id="certs">
+        <div class="container">
+            <h2 class="section-title"><span class="section-num">04.</span> Certifications</h2>
+            <div class="certs-filter">
+                <button class="cert-filter-btn active" data-filter="all">All</button>
+                <button class="cert-filter-btn" data-filter="cyber">Cybersecurity</button>
+                <button class="cert-filter-btn" data-filter="ai">AI &amp; Cloud</button>
+                <button class="cert-filter-btn" data-filter="nvidia">NVIDIA</button>
+                <button class="cert-filter-btn" data-filter="google">Google</button>
+            </div>
+            <div class="certs-grid">
+                <!-- Cybersecurity -->
+                <div class="cert-card" data-cat="cyber">
+                    <div class="cert-issuer">ISC²</div>
+                    <h4>Certified in Cybersecurity (CC)</h4>
+                    <span class="cert-date">2023 – 2026</span>
+                </div>
+                <div class="cert-card" data-cat="cyber">
+                    <div class="cert-issuer">Mile2</div>
+                    <h4>CPTE — Certified Penetration Testing Engineer</h4>
+                    <span class="cert-date">2011</span>
+                </div>
+                <div class="cert-card" data-cat="cyber">
+                    <div class="cert-issuer">FireEye</div>
+                    <h4>Product Specialist + Junior Systems Engineer</h4>
+                    <span class="cert-date">2014</span>
+                </div>
+                <div class="cert-card" data-cat="cyber">
+                    <div class="cert-issuer">PentesterLab</div>
+                    <h4>Essential · HTTP · PCAP · Unix Badges</h4>
+                    <span class="cert-date">2022</span>
+                </div>
+                <div class="cert-card" data-cat="cyber">
+                    <div class="cert-issuer">APIsec University</div>
+                    <h4>API Security Fundamentals + OWASP API Top 10</h4>
+                    <span class="cert-date">2023</span>
+                </div>
+                <div class="cert-card" data-cat="cyber">
+                    <div class="cert-issuer">OPSWAT Academy</div>
+                    <h4>Introduction to CIP</h4>
+                    <span class="cert-date">2023</span>
+                </div>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
-    <script src="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.0/jquery.waypoints.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/3.2.0/imagesloaded.pkgd.min.js"></script>
-    <script src="ext/js/jquery.filterizr.min.js"></script>
-    <script src="ext/js/particles.min.js"></script>
-    <script src="res/js/typewriter.js"></script>
-    <script src="res/js/app.js"></script>
+                <!-- Google Cybersecurity -->
+                <div class="cert-card" data-cat="cyber google">
+                    <div class="cert-issuer">Google</div>
+                    <h4>Google Cybersecurity Specialization</h4>
+                    <span class="cert-date">2024</span>
+                    <span class="cert-detail">Foundations · Risks · Assets · Networks · Detection · Linux/SQL · Python</span>
+                </div>
 
+                <!-- AI & Cloud -->
+                <div class="cert-card" data-cat="ai google">
+                    <div class="cert-issuer">Google</div>
+                    <h4>Google Cloud Gemini at Work</h4>
+                    <span class="cert-date">2024</span>
+                </div>
+                <div class="cert-card" data-cat="ai google">
+                    <div class="cert-issuer">Google</div>
+                    <h4>Google Cloud Skills — 15+ Badges</h4>
+                    <span class="cert-date">2024</span>
+                    <span class="cert-detail">K8s · Terraform · Cloud Armor · BigQuery · ML · GenAI</span>
+                </div>
+
+                <!-- NVIDIA -->
+                <div class="cert-card" data-cat="nvidia ai">
+                    <div class="cert-issuer">NVIDIA</div>
+                    <h4>AI Infrastructure &amp; Operations Fundamentals</h4>
+                    <span class="cert-date">2024</span>
+                </div>
+                <div class="cert-card" data-cat="nvidia ai">
+                    <div class="cert-issuer">NVIDIA</div>
+                    <h4>Cloud · Compute · Technologies Curriculum</h4>
+                    <span class="cert-date">2024</span>
+                </div>
+                <div class="cert-card" data-cat="nvidia ai">
+                    <div class="cert-issuer">NVIDIA</div>
+                    <h4>OpenUSD — 10 Certifications</h4>
+                    <span class="cert-date">2025</span>
+                    <span class="cert-detail">Stages · Prims · Attributes · Composition · Animation · Pipelines</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CONTACT ====== -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2 class="section-title"><span class="section-num">05.</span> Get in Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-terminal">
+                        <div class="terminal-bar">
+                            <span class="terminal-dot terminal-dot-red"></span>
+                            <span class="terminal-dot terminal-dot-yellow"></span>
+                            <span class="terminal-dot terminal-dot-green"></span>
+                            <span class="terminal-title">contact@penguinarmy:~</span>
+                        </div>
+                        <div class="terminal-body contact-terminal-body">
+                            <p><span class="terminal-prompt">$</span> cat contact.json <span class="json-cmd">| jq</span></p>
+                            <p class="json-line">{</p>
+                            <p class="json-line"><span class="json-key">"name"</span>: <span class="json-val">"Pituphong Yavirach"</span>,</p>
+                            <p class="json-line"><span class="json-key">"role"</span>: <span class="json-val">"Head of R&amp;D @ SIAM AI"</span>,</p>
+                            <p class="json-line"><span class="json-key">"location"</span>: <span class="json-val">"Bangkok, Thailand"</span>,</p>
+                            <p class="json-line"><span class="json-key">"email"</span>: <a href="mailto:penguinarmy@gmail.com" class="json-link">"penguinarmy@gmail.com"</a>,</p>
+                            <p class="json-line"><span class="json-key">"linkedin"</span>: <a href="https://www.linkedin.com/in/penguinarmy/" target="_blank" class="json-link">"/in/penguinarmy"</a>,</p>
+                            <p class="json-line"><span class="json-key">"github"</span>: <a href="https://github.com/Knoxpix" target="_blank" class="json-link">"/Knoxpix"</a>,</p>
+                            <p class="json-line"><span class="json-key">"medium"</span>: <a href="https://medium.com/@y.pituphong" target="_blank" class="json-link">"@y.pituphong"</a>,</p>
+                            <p class="json-line"><span class="json-key">"huggingface"</span>: <a href="https://huggingface.co/penguinarmy" target="_blank" class="json-link">"/penguinarmy"</a></p>
+                            <p class="json-line">}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-cta">
+                    <h3>Let's Connect</h3>
+                    <p>Whether you're interested in AI infrastructure, cybersecurity consulting, or just want to chat about anime and night hangouts — I'd love to hear from you.</p>
+                    <a href="mailto:penguinarmy@gmail.com" class="btn btn-primary btn-large"><span class="btn-icon">✉</span> Send Email</a>
+                    <div class="contact-social">
+                        <a href="https://www.linkedin.com/in/penguinarmy/" target="_blank" rel="noopener" class="contact-social-btn">LinkedIn</a>
+                        <a href="https://github.com/Knoxpix" target="_blank" rel="noopener" class="contact-social-btn">GitHub</a>
+                        <a href="https://medium.com/@y.pituphong" target="_blank" rel="noopener" class="contact-social-btn">Medium</a>
+                        <a href="https://www.youtube.com/@darkpenguin" target="_blank" rel="noopener" class="contact-social-btn">YouTube</a>
+                        <a href="https://www.instagram.com/darkpenguinknight/" target="_blank" rel="noopener" class="contact-social-btn">Instagram</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <span class="footer-logo">&lt;PenguinArmy/&gt;</span>
+                    <p>AI-Driven Cybersecurity Leader</p>
+                </div>
+                <div class="footer-copy">
+                    <p>Designed &amp; built by Pituphong Yavirach · <span id="year"></span></p>
+                    <p class="footer-sub">Made with 🐧 🎌 🌙 and ☕ in Bangkok, Thailand</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="res/js/main.js"></script>
 </body>
 </html>
