@@ -1,28 +1,26 @@
 {
-  "name": "giotiskl.github.io",
+  "name": "knoxpix.github.io",
   "version": "1.0.0",
-  "description": "Portfolio of Yiotis Kaltsikis, Front End Developer based in Berlin, Germany",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "lite-server"
-  },
+  "private": true,
+  "description": "Personal site of Pituphong Yavirach — AI-driven cybersecurity leader, Head of R&D at SIAM AI",
+  "homepage": "https://knoxpix.github.io/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/giotiskl/giotiskl.github.io.git"
+    "url": "git+https://github.com/Knoxpix/knoxpix.github.io.git"
   },
   "keywords": [
-    "frontend",
-    "yiotis",
-    "kaltsikis",
-    "personal",
     "portfolio",
-    "filterizr"
+    "personal-site",
+    "cybersecurity",
+    "ai-infrastructure"
   ],
-  "author": "Yiotis Kaltsikis",
+  "author": "Pituphong Yavirach",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/giotiskl/giotiskl.github.io/issues"
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "check:html": "npx --yes html-validate index.html 404.html recap-2026/index.html"
   },
-  "homepage": "https://github.com/giotiskl/giotiskl.github.io#readme"
+  "bugs": {
+    "url": "https://github.com/Knoxpix/knoxpix.github.io/issues"
+  }
 }

@@ -103,14 +103,14 @@ img { max-width: 100%; height: auto; }
 }
 
 @media (max-width: 768px) {
-    .nav-toggle { display: block; }
+    .nav-toggle { display: block; position: relative; z-index: 30; }
     .nav-links {
-        position: fixed; top: 0; right: -100%; width: 70%; height: 100vh;
+        position: fixed; top: 0; right: -100%; width: 70%; height: 100vh; z-index: 20;
         background: rgba(10,10,15,0.98); backdrop-filter: blur(20px);
-        flex-direction: column; padding: 5rem 2rem 2rem;
+        flex-direction: column; padding: 5rem 2rem 2rem; visibility: hidden;
         transition: right 0.4s ease; border-left: 1px solid var(--border-color);
     }
-    .nav-links.open { right: 0; }
+    .nav-links.open { right: 0; visibility: visible; }
     .nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
     .nav-toggle.open span:nth-child(2) { opacity: 0; }
     .nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
@@ -134,7 +134,7 @@ img { max-width: 100%; height: auto; }
 .hero {
     min-height: 100vh; display: flex; flex-direction: column;
     align-items: center; justify-content: center; position: relative;
-    z-index: 1; padding: 2rem; text-align: center;
+    z-index: 1; padding: 2rem 2rem 5.5rem; text-align: center;
 }
 .hero-content {
     display: flex; flex-direction: column; align-items: center; gap: 2rem;
@@ -235,6 +235,33 @@ img { max-width: 100%; height: auto; }
 @keyframes bounce-down {
     0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
     40% { transform: translateY(6px); } 60% { transform: translateY(3px); }
+}
+
+/* --- HERO: keep the scroll hint clear of the content on shorter viewports --- */
+@media (max-height: 900px) {
+    .hero { padding-top: 1.5rem; padding-bottom: 5.5rem; }
+    .hero-content { gap: 1.25rem; }
+    .hero-avatar { width: 140px; height: 140px; margin-bottom: 0.5rem; }
+    .hero-avatar-img { width: 140px; height: 140px; }
+    .hero-avatar-ring { width: 158px; height: 158px; }
+    .hero-avatar-ring-2 { width: 176px; height: 176px; }
+    .hero-name { font-size: clamp(2.25rem, 5.5vw, 3.5rem); margin-top: 0.5rem; }
+    .hero-cta { margin-top: 1.25rem; }
+    .hero-social { margin-top: 1.25rem; }
+}
+
+@media (max-height: 740px) {
+    .hero { padding-bottom: 2.5rem; }
+    .hero-scroll { display: none; }
+}
+
+@media (max-width: 768px) {
+    .hero { padding-bottom: 2.5rem; }
+    .hero-avatar { width: 116px; height: 116px; margin-bottom: 0.5rem; }
+    .hero-avatar-img { width: 116px; height: 116px; }
+    .hero-avatar-ring { width: 132px; height: 132px; }
+    .hero-avatar-ring-2 { width: 148px; height: 148px; }
+    .hero-scroll { display: none; }
 }
 
 /* --- BUTTONS --- */
@@ -358,6 +385,7 @@ img { max-width: 100%; height: auto; }
     font-family: var(--font-mono); font-size: 0.85rem; color: var(--neon-green);
     margin-bottom: 0.75rem;
 }
+.timeline-company-extra { margin-top: 0.5rem; }
 .timeline-card ul { list-style: none; margin-bottom: 0.75rem; }
 .timeline-card li {
     font-size: 0.9rem; color: var(--text-secondary); padding: 0.2rem 0;
@@ -558,4 +586,30 @@ img { max-width: 100%; height: auto; }
     50% { text-shadow: 2px -1px var(--neon-cyan), -2px 1px var(--neon-pink); }
     75% { text-shadow: -1px 2px var(--neon-cyan), 1px -2px var(--neon-pink); }
     100% { text-shadow: none; }
+}
+
+/* --- SKIP LINK (keyboard users) --- */
+.skip-link {
+    position: absolute; left: -9999px; top: 0; z-index: 9999;
+    padding: 0.75rem 1.25rem; background: var(--neon-green); color: var(--bg-primary);
+    font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; text-decoration: none;
+    border-radius: 0 0 6px 0;
+}
+.skip-link:focus { left: 0; }
+
+/* --- KEYBOARD FOCUS --- */
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--neon-cyan); outline-offset: 3px; border-radius: 2px;
+}
+
+/* --- REDUCED MOTION --- */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    #matrix-rain { display: none; }
+    .reveal { opacity: 1; transform: none; }
 }
