@@ -4,46 +4,51 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     // ---- MATRIX RAIN ----
     const canvas = document.getElementById('matrix-rain');
-    const ctx = canvas.getContext('2d');
 
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    if (!reduceMotion) {
+        const ctx = canvas.getContext('2d');
 
-    const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF<>/{}[];=+-*&^%$#@!';
-    const fontSize = 14;
-    let columns = Math.floor(canvas.width / fontSize);
-    let drops = Array(columns).fill(1);
-
-    function drawMatrix() {
-        ctx.fillStyle = 'rgba(10, 10, 15, 0.05)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#00f0ff';
-        ctx.font = fontSize + 'px monospace';
-
-        for (let i = 0; i < drops.length; i++) {
-            const text = chars[Math.floor(Math.random() * chars.length)];
-            ctx.fillStyle = Math.random() > 0.95 ? '#00ff88' : '#00f0ff';
-            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                drops[i] = 0;
-            }
-            drops[i]++;
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
         }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF<>/{}[];=+-*&^%$#@!';
+        const fontSize = 14;
+        let columns = Math.floor(canvas.width / fontSize);
+        let drops = Array(columns).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(10, 10, 15, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00f0ff';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillStyle = Math.random() > 0.95 ? '#00ff88' : '#00f0ff';
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 50);
+
+        window.addEventListener('resize', () => {
+            columns = Math.floor(canvas.width / fontSize);
+            drops = Array(columns).fill(1);
+        });
     }
-
-    let matrixInterval = setInterval(drawMatrix, 50);
-
-    window.addEventListener('resize', () => {
-        columns = Math.floor(canvas.width / fontSize);
-        drops = Array(columns).fill(1);
-    });
 
     // ---- TYPEWRITER EFFECT ----
     const typeEl = document.getElementById('typewriter');
@@ -86,7 +91,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setTimeout(typeWriter, typeSpeed);
     }
-    typeWriter();
+
+    if (reduceMotion) {
+        typeEl.textContent = phrases[0];
+    } else {
+        typeWriter();
+    }
 
     // ---- NAVIGATION ----
     const nav = document.getElementById('nav');
@@ -101,8 +111,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Mobile toggle
     navToggle.addEventListener('click', () => {
-        navToggle.classList.toggle('open');
-        navLinks.classList.toggle('open');
+        const isOpen = navToggle.classList.toggle('open');
+        navLinks.classList.toggle('open', isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     // Close mobile nav on link click
@@ -110,6 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
         link.addEventListener('click', () => {
             navToggle.classList.remove('open');
             navLinks.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
         });
     });
 
@@ -135,45 +147,60 @@ document.addEventListener('DOMContentLoaded', () => {
     const revealElements = document.querySelectorAll(
         '.about-grid, .timeline-item, .skill-category, .cert-card, .contact-grid'
     );
-    revealElements.forEach(el => el.classList.add('reveal'));
 
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    if (reduceMotion) {
+        revealElements.forEach(el => el.classList.add('visible'));
+    } else {
+        revealElements.forEach(el => el.classList.add('reveal'));
 
-    revealElements.forEach(el => revealObserver.observe(el));
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    }
 
     // ---- SKILL BAR ANIMATION ----
     const skillFills = document.querySelectorAll('.skill-fill');
-    const skillObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const width = entry.target.getAttribute('data-width');
-                entry.target.style.width = width + '%';
-            }
-        });
-    }, { threshold: 0.5 });
 
-    skillFills.forEach(fill => skillObserver.observe(fill));
+    if (reduceMotion) {
+        skillFills.forEach(fill => { fill.style.width = fill.getAttribute('data-width') + '%'; });
+    } else {
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const width = entry.target.getAttribute('data-width');
+                    entry.target.style.width = width + '%';
+                }
+            });
+        }, { threshold: 0.5 });
+
+        skillFills.forEach(fill => skillObserver.observe(fill));
+    }
 
     // ---- STAT COUNTER ANIMATION ----
     const statNums = document.querySelectorAll('.stat-num');
-    const statObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const el = entry.target;
-                const target = parseInt(el.getAttribute('data-count'));
-                animateCounter(el, target);
-                statObserver.unobserve(el);
-            }
-        });
-    }, { threshold: 0.5 });
 
-    statNums.forEach(num => statObserver.observe(num));
+    if (reduceMotion) {
+        statNums.forEach(el => { el.textContent = el.getAttribute('data-count'); });
+    } else {
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-count'));
+                    animateCounter(el, target);
+                    statObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNums.forEach(num => statObserver.observe(num));
+    }
 
     function animateCounter(el, target) {
         let current = 0;
@@ -202,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const categories = card.getAttribute('data-cat');
                 if (filter === 'all' || categories.includes(filter)) {
                     card.classList.remove('hidden');
-                    card.style.animation = 'fadeInUp 0.4s ease forwards';
+                    card.style.animation = reduceMotion ? '' : 'fadeInUp 0.4s ease forwards';
                 } else {
                     card.classList.add('hidden');
                 }
@@ -219,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const target = document.querySelector(this.getAttribute('href'));
             if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
             }
         });
     });

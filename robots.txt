@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://knoxpix.github.io/sitemap.xml

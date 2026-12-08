@@ -1,0 +1,24 @@
+Third-party attribution
+=======================
+
+This repository began as a scaffold uploaded in commit c55f38c ("Add files via
+upload"), which carried the file layout and metadata of the MIT-licensed
+portfolio template published at https://github.com/giotiskl/giotiskl.github.io
+by Yiotis Kaltsikis:
+
+    MIT License
+    Copyright (c) Yiotis Kaltsikis
+
+That template's unused assets (ext/**, res/css/styles.css, res/css/styles.scss,
+res/js/app.js, res/js/typewriter.js, res/img/**), its package.json metadata and
+its 404.html styling have since been removed from this repository. The original
+MIT notice is reproduced above so the provenance of the initial scaffolding
+remains documented.
+
+All site content, design and code in this repository are original work by
+Pituphong Yavirach and licensed under the MIT License in LICENSE.
+
+Image and media assets
+----------------------
+The PenguinArmy mascot and portrait images are the author's own. Session
+recordings or third-party logos are not part of this repository.
